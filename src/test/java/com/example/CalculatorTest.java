@@ -16,5 +16,19 @@ public class CalculatorTest {
     public void testSubtract() {
         assertEquals(1, calc.subtract(3, 2));
     }
-    // Chưa test multiply và divide -> coverage sẽ thấp (<80%)
+
+    @Test
+    public void testMultiply() {
+        assertEquals(6, calc.multiply(2, 3));
+    }
+
+    @Test
+    public void testDivide() {
+        assertEquals(2.0, calc.divide(6, 3), 0.001);
+    }
+
+    @Test
+    public void testDivideByZero() {
+        assertThrows(IllegalArgumentException.class, () -> calc.divide(5, 0));
+    }
 }
